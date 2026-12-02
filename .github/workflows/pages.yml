@@ -23,11 +23,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Extract website archive
+      - name: Prepare website
         run: |
           mkdir -p dist
-          unzip -o site-source.zip -d extracted
-          cp -R extracted/AztheraLab-Command-Center/. dist/
+          cp index.html dist/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
