@@ -24,3 +24,29 @@
 .module-chip.released .chip-status{background:#83e2bc;box-shadow:0 0 9px #83e2bc99}
 .module-chip.soon .chip-status{background:#8492a8;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.brand-logo,.brand-mark:after,.hero-logo,.orbit-one,.orbit-two,.orbit-three,.orbit-core,.orbit-node{animation:none!important}}
+
+/* AztheraLab identity motion */
+@keyframes logo-float{0%,100%{transform:translateY(0) rotate(-2deg);filter:drop-shadow(0 0 5px #35a9ff44)}50%{transform:translateY(-3px) rotate(2deg);filter:drop-shadow(0 0 13px #35c8ff99)}}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes orbit-spin-reverse{to{transform:rotate(-360deg)}}
+@keyframes core-breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-52%) scale(1.045)}}
+@keyframes node-pulse{0%,100%{opacity:.55;scale:.85}50%{opacity:1;scale:1.25}}
+.brand-mark{overflow:visible}
+.brand-mark:after{content:"";position:absolute;inset:-4px;border:1px solid #45b9ff55;border-radius:50%;animation:orbit-spin 8s linear infinite;border-left-color:transparent;border-bottom-color:transparent;pointer-events:none}
+.hero-logo{width:94px;height:94px;object-fit:contain;animation:logo-float 4.6s ease-in-out infinite;filter:drop-shadow(0 0 18px #169dff55)}
+.orbit-one{animation:orbit-spin 24s linear infinite}
+.orbit-two{animation:orbit-spin-reverse 31s linear infinite}
+.orbit-three{animation:orbit-spin 42s linear infinite}
+.orbit-core{animation:core-breathe 5s ease-in-out infinite}
+.orbit-node{animation:node-pulse 3s ease-in-out infinite}
+.node-two{animation-delay:.8s}.node-three{animation-delay:1.5s}
+.module-rail{display:grid;gap:15px}
+.module-group{display:grid;gap:8px}
+.module-group-title{display:flex;align-items:center;gap:9px;color:#8495af;font-size:8px;font-weight:800;letter-spacing:.18em}
+.module-group-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#a9c4ed28,transparent)}
+.module-group-list{display:flex;flex-wrap:wrap;gap:7px}
+.module-chip{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.module-chip:hover{transform:translateY(-2px)}
+.module-chip.released .chip-status{background:#83e2bc;box-shadow:0 0 9px #83e2bc99}
+.module-chip.soon .chip-status{background:#8492a8;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.brand-logo,.brand-mark:after,.hero-logo,.orbit-one,.orbit-two,.orbit-three,.orbit-core,.orbit-node{animation:none!important}}
