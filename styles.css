@@ -81,3 +81,14 @@
 .brand-mark:after{display:none}
 @media(max-width:620px){.az-logo--hero{--logo-size:88px}.orbit-core{width:132px;height:132px}}
 @media(prefers-reduced-motion:reduce){.az-logo,.logo-orbit,.logo-cube,.hero-logo{animation:none!important}}
+
+/* Header-sized CSS mark reset: keep its orbit/facets full-size inside the badge. */
+.brand-mark .az-logo{font-size:initial;font-weight:initial;color:initial}
+.brand-mark i.logo-orbit{position:absolute;display:block;width:auto;height:auto;right:auto;top:auto;bottom:auto;left:auto;background:transparent;box-shadow:none;border-radius:50%}
+.brand-mark i.logo-orbit--outer{inset:3%;border:2px solid transparent;border-top-color:#f4fbff;border-right-color:#29c7ff;border-bottom-color:#179cff;border-left-color:#8bdbff;transform:rotate(-27deg) scaleY(.57)}
+.brand-mark i.logo-orbit--inner{inset:18%;border:1.6px solid transparent;border-top-color:#20aaff;border-right-color:#e9f8ff;border-bottom-color:#57d8ff;transform:rotate(36deg) scaleX(1.2) scaleY(.55)}
+.brand-mark i.logo-island{position:absolute;left:23%;top:51%;right:auto;bottom:auto;width:54%;height:34%;background:linear-gradient(145deg,#f5fbff 0 23%,#74d8ff 24% 36%,#2389e9 37% 70%,#102f67 71%);border-radius:0;box-shadow:none;clip-path:polygon(50% 0,100% 25%,76% 49%,62% 100%,39% 78%,27% 62%,0 35%)}
+.brand-mark i.logo-crystal{position:absolute;left:34%;top:14%;right:auto;bottom:auto;width:33%;height:59%;background:linear-gradient(112deg,#0d7cf0 0 28%,#4bc9ff 29% 54%,#f7fdff 55% 75%,#1689ec 76%);border-radius:0;box-shadow:none;clip-path:polygon(50% 0,100% 36%,73% 88%,50% 100%,13% 44%)}
+.brand-mark i.logo-cube{position:absolute;right:auto;top:auto;bottom:auto;left:auto;background:linear-gradient(145deg,#effbff 0 32%,#3bc2ff 33% 62%,#1269cd 63%);border-radius:0;box-shadow:none;clip-path:polygon(50% 0,100% 27%,100% 74%,50% 100%,0 74%,0 27%)}
+.brand-mark i.logo-cube--one{left:13%;top:36%;width:12%;height:12%}
+.brand-mark i.logo-cube--two{right:13%;top:46%;width:10%;height:10%}
