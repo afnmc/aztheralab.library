@@ -359,3 +359,4 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(120,205,255,.88)
   body:before,body:after,.hero:before{animation:none!important}
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+\n.module-chip.pending .chip-status{background:#91bde9;box-shadow:0 0 9px rgba(145,189,233,.25)}\n.status-badge.pending{border-color:rgba(145,189,233,.24);background:rgba(94,143,190,.10);color:#b4d0ef}\n
