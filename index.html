@@ -1,38 +1,84 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c1018"><title>AztheraLab — Command Center</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1018;--panel:rgba(255,255,255,.065);--line:rgba(255,255,255,.11);--muted:#9ba8bb;--text:#f4f7fb;--accent:#9de4d1;--blue:#9ab9ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#26394a 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#25304a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-.wrap{max-width:1120px;margin:auto;padding:28px 22px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.mark{width:38px;height:38px;border:1px solid #ffffff30;border-radius:13px;background:linear-gradient(135deg,#a5ebd4,#7c9fff);display:grid;place-items:center;color:#111a24;font-weight:900}.tag{font-size:11px;letter-spacing:.16em;color:var(--muted)}button,input{font:inherit}.lang,.filter,.copy{border:1px solid var(--line);background:#ffffff0c;color:var(--text);border-radius:12px;padding:9px 13px;cursor:pointer}.hero{padding:75px 0 52px;max-width:760px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:800}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.055em;margin:14px 0}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{color:var(--muted);font-size:17px;max-width:650px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.stat,.panel,.module,.command{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(18px);border-radius:18px}.stat{padding:12px 17px;min-width:130px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted);letter-spacing:.1em}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:30px 0 16px}.sectionhead h2{margin:0;font-size:24px;letter-spacing:-.03em}.muted{color:var(--muted)}.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.module{padding:18px;text-align:left;color:inherit;cursor:pointer;transition:.2s}.module:hover,.module.active{border-color:#9de4d180;background:#9de4d414;transform:translateY(-2px)}.moduletop{display:flex;justify-content:space-between;align-items:center}.symbol{width:34px;height:34px;border-radius:11px;background:#ffffff12;display:grid;place-items:center;font-weight:800}.status{font-size:10px;letter-spacing:.09em;color:var(--accent)}.soon{color:#b8c1d1}.module h3{margin:14px 0 3px}.module p{font-size:12px;color:var(--muted);margin:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.search{flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#ffffff0b;color:var(--text);outline:none}.filter.active{border-color:var(--accent);color:var(--accent)}.commands{display:grid;gap:10px}.command{padding:15px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}.syntax{font:600 14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;color:#d9e5ff}.desc{font-size:13px;color:var(--muted);margin-top:5px}.meta{display:flex;gap:8px;align-items:center;margin-top:8px}.role{font-size:10px;letter-spacing:.1em;color:var(--blue);border:1px solid #9ab9ff40;border-radius:20px;padding:2px 8px}.copy{font-size:12px;white-space:nowrap}.copy:hover{border-color:var(--accent);color:var(--accent)}.note{padding:15px 17px;border:1px solid #9de4d144;background:#9de4d40c;border-radius:14px;color:var(--muted);font-size:13px;margin:14px 0}.empty{text-align:center;padding:34px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:600px){.wrap{padding:18px 14px 50px}.hero{padding:56px 0 38px}.command{grid-template-columns:1fr}.copy{justify-self:start}.sectionhead{align-items:start;flex-direction:column}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><div class="brand"><div class="mark">A</div><div>AZTHERALAB<div class="tag">COMMAND CENTER</div></div></div><button class="lang" id="lang">EN / ID</button></header>
-<section class="hero"><div class="eyebrow" id="eyebrow">BEDROCK · COMMAND INDEX</div><h1 id="title">Everything you need.<br><em>One command away.</em></h1><p id="intro">Explore AztheraLab modules, check who can use each command, and copy the syntax straight into your game.</p><div class="stats"><div class="stat"><b>2</b><span>RELEASED MODULES</span></div><div class="stat"><b>6</b><span>MODULES</span></div><div class="stat"><b>EN / ID</b><span>LANGUAGE</span></div></div></section>
-<section><div class="sectionhead"><div><div class="eyebrow">THE LIBRARY</div><h2 id="browse">Browse command collections</h2></div><div class="muted" id="choose">Choose a module to view its command reference.</div></div><div class="modules" id="modules"></div></section>
-<section id="reference"><div class="sectionhead"><div><div class="eyebrow">COMMAND INDEX</div><h2 id="commandTitle">Gacha Create</h2></div><div class="muted" id="count">25 commands</div></div><div class="toolbar"><input class="search" id="search" placeholder="Search command or description…"><button class="filter active" data-role="all">All</button><button class="filter" data-role="player">Player</button><button class="filter" data-role="admin">Admin</button></div><div id="note"></div><div class="commands" id="commands"></div></section>
-<footer><span>AZTHERALAB · BEDROCK COMMAND REFERENCE</span><span id="foot">Built for clarity. Designed for the world you create.</span></footer>
-</div>
-<script>
-const modules=[
-{id:"gacha",cat:"ADDON",name:"Gacha Create",ver:"v1.3.9",status:"released",symbol:"G",en:"Crates, keys, reward previews and crate management.",idn:"Crate, key, pratinjau hadiah, dan pengelolaan crate.",note:"All Gacha Create subcommands are also registered under /gcreate: (for example, /gcreate:menu). The main hub command is /gc:gc.",noteid:"Semua subcommand Gacha Create juga terdaftar di /gcreate: (contoh /gcreate:menu). Menu utama: /gc:gc.",cmd:[
-["/gc:gc","Open the main Gacha Create hub.","Membuka menu utama Gacha Create.","player"],["/gc:menu","Open the player crate menu.","Membuka menu crate pemain.","player"],["/gc:open <crate_id>","Open a crate by its ID.","Membuka crate berdasarkan ID.","player"],["/gc:preview <crate_id>","Preview rewards and their chances.","Melihat hadiah dan peluangnya.","player"],["/gc:list","List all configured crates.","Menampilkan semua crate yang tersedia.","player"],["/gc:keys","View your key balance.","Melihat jumlah key milikmu.","player"],["/gc:language","Choose your message language.","Memilih bahasa pesan.","player"],["/gc:faq","Open Gacha Create FAQ and information.","Membuka FAQ dan informasi Gacha Create.","player"],["/gc:about","Show Gacha Create information.","Menampilkan informasi Gacha Create.","player"],["/gc:admin","Open the Gacha Create admin panel.","Membuka panel admin Gacha Create.","admin"],["/gc:create","Create a new crate.","Membuat crate baru.","admin"],["/gc:delete <crate_id>","Delete a crate by ID.","Menghapus crate berdasarkan ID.","admin"],["/gc:bind","Link the targeted block to a crate.","Menghubungkan blok yang dituju ke crate.","admin"],["/gc:unbind","Remove a crate binding from a block.","Melepas hubungan crate dari blok.","admin"],["/gc:key","Open key management.","Membuka pengelolaan key.","admin"],["/gc:reload","Reload configuration and crate holograms.","Memuat ulang konfigurasi dan hologram crate.","admin"],["/gc:givekey <player> <key> [amount] [virtual]","Give keys to selected players.","Memberikan key kepada pemain.","admin"],["/gc:givekeyall <key> [amount] [virtual]","Give keys to every online player.","Memberikan key kepada semua pemain online.","admin"],["/gc:takekey <player> <key> [amount]","Take keys from selected players.","Mengambil key dari pemain.","admin"],["/gc:setkey <player> <key> <amount>","Set a player's virtual key balance.","Mengatur saldo key virtual pemain.","admin"],["/gc:keysof <player>","View another player's key balance.","Melihat saldo key pemain lain.","admin"],["/gc:forceopen <player> <crate_id>","Open a crate for a player without consuming a key.","Membuka crate untuk pemain tanpa memakai key.","admin"],["/gc:resetcooldown <player> [crate_id]","Reset a player's crate cooldown.","Mereset cooldown crate pemain.","admin"],["/gc:guitest","Test the virtual chest GUI appearance.","Menguji tampilan GUI chest virtual.","admin"]]},
-{id:"eco",cat:"ADDON",name:"Eco Market",ver:"v1.2.9",status:"released",symbol:"E",en:"Player shop, item selling, transfers and balance controls.",idn:"Toko pemain, jual item, transfer, dan kontrol saldo.",note:"Chat shortcuts use ! instead of / and depend on chat-event support. /em: commands are the primary interface.",noteid:"Shortcut chat memakai ! sebagai pengganti / dan bergantung pada dukungan chat-event. /em: adalah command utama.",cmd:[
-["/em:shop [category]","Open the shop, optionally on a category.","Membuka toko atau kategori tertentu.","player","!shop [category]"],["/em:sell","Open the item selling menu.","Membuka menu untuk menjual item.","player","!sell"],["/em:money [player]","View your or another player's balance.","Melihat saldo sendiri atau pemain lain.","player","!money [player] · !bal [player]"],["/em:pay <player> <amount>","Send money to another player.","Mengirim uang kepada pemain lain.","player","!pay <player> <amount>"],["/em:baltop","Show the top ten balances.","Melihat sepuluh saldo tertinggi.","player","!baltop"],["/em:lang","Choose your display language.","Memilih bahasa tampilan.","player"],["/em:emabout","Show Eco Market version and information.","Menampilkan versi dan informasi Eco Market.","player"],["/em:emadmin","Open the Eco Market admin panel.","Membuka panel admin Eco Market.","admin","!shopadmin"],["/em:eco <give|take|set|check> <player> [amount]","Manage a player's balance.","Mengelola saldo pemain.","admin"]]},
-{id:"essential",cat:"PL",name:"Essential",ver:"v0.4.9",status:"soon",symbol:"E",en:"Core server utilities and moderation.",idn:"Utilitas inti server dan moderasi."},
-{id:"api",cat:"ADDON",name:"API Management",ver:"v1.1.9",status:"soon",symbol:"A",en:"Placeholders, statistics and currency administration.",idn:"Placeholder, statistik, dan pengelolaan mata uang."},
-{id:"bridge",cat:"ADDON",name:"Economy Bridge",ver:"v1.1.1",status:"soon",symbol:"B",en:"Shared economy layer for supported providers.",idn:"Lapisan ekonomi bersama untuk provider yang didukung."},
-{id:"other",cat:"ADDON",name:"More Modules",ver:"—",status:"soon",symbol:"+",en:"Additional modules will appear here when released.",idn:"Modul tambahan akan muncul di sini saat dirilis."}
-];
-let selected="gacha",lang="en",role="all",query="";
-const $=s=>document.querySelector(s);
-function renderModules(){$("#modules").innerHTML=modules.map(m=>'<button class="module '+(m.id===selected?'active':'')+'" data-id="'+m.id+'"><div class="moduletop"><span class="symbol">'+m.symbol+'</span><span class="status '+(m.status==="soon"?"soon":"")+'">'+(m.status==="released"?(lang==="en"?"RELEASED":"DIRILIS"):(lang==="en"?"COMING SOON":"SEGERA HADIR"))+'</span></div><h3>'+m.name+'</h3><p>'+m.cat+' · '+m.ver+'</p><p style="margin-top:8px">'+(lang==="en"?m.en:m.idn)+'</p></button>').join("");document.querySelectorAll(".module").forEach(b=>b.onclick=()=>{selected=b.dataset.id;renderModules();renderCommands()})}
-function renderCommands(){const m=modules.find(x=>x.id===selected);$("#commandTitle").textContent=m.name;$("#note").innerHTML=m.note?'<div class="note">'+(lang==="en"?m.note:m.noteid)+'</div>':(m.status==="soon"?'<div class="note">'+(lang==="en"?"This module is not released yet. The command reference will be available when its release is ready.":"Modul ini belum dirilis. Referensi command akan tersedia setelah perilisan.")+'</div>':"");let arr=(m.cmd||[]).filter(c=>(role==="all"||c[3]===role)&&[c[0],c[1],c[2],c[4]||""].join(" ").toLowerCase().includes(query));$("#count").textContent=arr.length+" "+(lang==="en"?"commands":"command");$("#commands").innerHTML=arr.length?arr.map(c=>'<article class="command"><div><div class="syntax">'+esc(c[0])+'</div><div class="desc">'+esc(lang==="en"?c[1]:c[2])+(c[4]?" · "+esc(c[4]):"")+'</div><div class="meta"><span class="role">'+(c[3]==="admin"?"ADMIN":"PLAYER")+'</span></div></div><button class="copy" data-copy="'+esc(c[0])+'">'+(lang==="en"?"Copy command":"Salin command")+'</button></article>').join(""):'<div class="empty">'+(lang==="en"?"No commands found.":"Command tidak ditemukan.")+'</div>';document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=lang==="en"?"Copied!":"Tersalin!"}catch(e){b.textContent=b.dataset.copy}})}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("#lang").onclick=()=>{lang=lang==="en"?"id":"en";document.documentElement.lang=lang;$("#title").innerHTML=lang==="en"?'Everything you need.<br><em>One command away.</em>':'Semua yang kamu perlukan.<br><em>Cukup satu command.</em>';$("#intro").textContent=lang==="en"?"Explore AztheraLab modules, check who can use each command, and copy the syntax straight into your game.":"Jelajahi modul AztheraLab, lihat siapa yang dapat memakai setiap command, lalu salin formatnya ke dalam game.";$("#browse").textContent=lang==="en"?"Browse command collections":"Jelajahi koleksi command";$("#choose").textContent=lang==="en"?"Choose a module to view its command reference.":"Pilih modul untuk melihat referensi command.";$("#search").placeholder=lang==="en"?"Search command or description…":"Cari command atau kegunaan…";$("#foot").textContent=lang==="en"?"Built for clarity. Designed for the world you create.":"Dibuat agar jelas. Dirancang untuk dunia yang kamu bangun.";renderModules();renderCommands()};
-$("#search").oninput=e=>{query=e.target.value.toLowerCase();renderCommands()};document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{role=b.dataset.role;document.querySelectorAll("[data-role]").forEach(x=>x.classList.toggle("active",x===b));renderCommands()});
-renderModules();renderCommands();
-</script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1019">
+  <meta name="description" content="AztheraLab command reference for players and admins.">
+  <title>AztheraLab — Command Center</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass-panel">
+      <a class="brand" href="#top" aria-label="AztheraLab home">
+        <span class="brand-mark"><span>A</span><i></i></span>
+        <span class="brand-copy"><strong>AZTHERA<span>LAB</span></strong><small>COMMAND CENTER</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="topbar-note"><span class="live-dot"></span><span data-i18n="reference">SERVER REFERENCE</span></span>
+        <div class="language-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">A CLEANER WAY TO COMMAND</span></div>
+          <h1 data-i18n="heroTitle">Everything you need.<br><em>One command away.</em></h1>
+          <p data-i18n="heroDesc">Explore AztheraLab modules, check who can use each command, and copy the syntax straight into your game.</p>
+          <div class="hero-meta">
+            <span class="meta-pill"><b class="meta-number">02</b><span data-i18n="released">Released</span></span>
+            <span class="meta-divider"></span>
+            <span class="meta-pill"><b class="meta-number muted-number">06</b><span data-i18n="comingSoon">Coming soon</span></span>
+            <span class="meta-divider"></span>
+            <span class="meta-caption" data-i18n="bedrockRef">BEDROCK · COMMAND INDEX</span>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="orbit-core"><span class="core-glyph">A<span>z</span></span><small>AZTHERA<br>LAB</small></div>
+          <span class="orbit-node node-one"></span><span class="orbit-node node-two"></span><span class="orbit-node node-three"></span>
+          <div class="orbit-caption"><span>01</span><span>COMMAND / SYSTEM</span></div>
+        </div>
+      </section>
+      <section class="workspace glass-panel">
+        <div class="workspace-head">
+          <div><div class="section-kicker" data-i18n="library">THE LIBRARY</div><h2 data-i18n="browseTitle">Browse command collections</h2><p data-i18n="browseDesc">Choose a category, then select a module to view its command reference.</p></div>
+          <div class="build-stamp"><span class="stamp-dot"></span><span data-i18n="snapshot">PACKAGE SNAPSHOT</span><b>30 NOV 2026</b></div>
+        </div>
+        <div class="category-tabs" role="tablist" aria-label="Command category">
+          <button class="category-tab active" data-category="pl" role="tab" aria-selected="true"><span class="tab-index">01</span><span class="tab-main">PL</span><span class="tab-sub" data-i18n="plSub">SERVER CORE</span><span class="tab-arrow">↗</span></button>
+          <button class="category-tab" data-category="addon" role="tab" aria-selected="false"><span class="tab-index">02</span><span class="tab-main" data-i18n="addons">ADDONS</span><span class="tab-sub" data-i18n="addonSub">GAMEPLAY MODULES</span><span class="tab-arrow">↗</span></button>
+        </div>
+        <div class="module-area">
+          <div class="module-rail-head"><span class="module-label" data-i18n="modules">MODULES</span><span class="module-count" id="moduleCount">01 MODULE</span></div>
+          <div class="module-rail" id="moduleRail" aria-label="Modules"></div>
+        </div>
+        <div class="module-overview" id="moduleOverview"></div>
+        <div class="command-tools">
+          <div class="tool-title"><div class="section-kicker" data-i18n="commandIndex">COMMAND INDEX</div><h3 data-i18n="findCommand">Find your command</h3></div>
+          <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="searchInput" placeholder="Search command or description..." autocomplete="off" data-i18n-placeholder="searchPlaceholder"><kbd>/</kbd></label>
+        </div>
+        <div class="filter-row">
+          <div class="role-filters" role="group" aria-label="Command audience">
+            <button class="filter-btn active" data-role="all" data-i18n="allCommands">All commands</button>
+            <button class="filter-btn" data-role="player" data-i18n="playerOnly">Player</button>
+            <button class="filter-btn" data-role="admin" data-i18n="adminOnly">Admin</button>
+          </div>
+          <div class="result-count"><span id="resultCount">0</span> <span data-i18n="commandsFound">COMMANDS</span></div>
+        </div>
+        <div class="preview-note" id="previewNote" hidden><span data-i18n="previewNote">This module is not released yet. Commands below are a source-based preview and are not available in-game until release.</span></div>
+        <div class="command-list" id="commandList" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><strong data-i18n="noMatch">No commands found</strong><p data-i18n="noMatchDesc">Try another keyword or switch the audience filter.</p></div>
+        <div class="reference-footnote" id="referenceFootnote"></div>
+      </section>
+      <section class="bottom-strip"><div class="bottom-brand">AZTHERALAB</div><p data-i18n="footerLine">Built for clarity. Designed for the world you create.</p><span class="footer-version">COMMAND INDEX · 2026</span></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span data-i18n="copied">Command copied</span></div>
+  <script src="app.js"></script>
+</body>
+</html>
