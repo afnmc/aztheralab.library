@@ -50,3 +50,34 @@
 .module-chip.released .chip-status{background:#83e2bc;box-shadow:0 0 9px #83e2bc99}
 .module-chip.soon .chip-status{background:#8492a8;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.brand-logo,.brand-mark:after,.hero-logo,.orbit-one,.orbit-two,.orbit-three,.orbit-core,.orbit-node{animation:none!important}}
+
+/* CSS-built AztheraLab crystal-island mark */
+.brand-mark{width:42px;height:42px;flex:0 0 42px;border:0;background:transparent;overflow:visible;box-shadow:none}
+.az-logo{--logo-size:36px;position:relative;display:block;width:var(--logo-size);height:var(--logo-size);isolation:isolate;transform-style:preserve-3d;animation:az-logo-hover 5.5s ease-in-out infinite}
+.az-logo--small{--logo-size:39px}
+.az-logo--hero{--logo-size:104px;filter:drop-shadow(0 0 14px #158cff55)}
+.logo-orbit,.logo-island,.logo-crystal,.logo-cube{position:absolute;display:block;pointer-events:none}
+.logo-orbit{inset:3%;z-index:1;border:2px solid transparent;border-radius:50%}
+.logo-orbit--outer{border-top-color:#f4fbff;border-right-color:#29c7ff;border-bottom-color:#179cff;border-left-color:#8bdbff;transform:rotate(-27deg) scaleY(.57);animation:az-orbit-spin 17s linear infinite}
+.logo-orbit--inner{inset:18%;border-width:1.6px;border-top-color:#20aaff;border-right-color:#e9f8ff;border-bottom-color:#57d8ff;transform:rotate(36deg) scaleX(1.2) scaleY(.55);animation:az-orbit-reverse 12s linear infinite}
+.logo-island{z-index:2;left:23%;top:51%;width:54%;height:34%;clip-path:polygon(50% 0,100% 25%,76% 49%,62% 100%,39% 78%,27% 62%,0 35%);background:linear-gradient(145deg,#f5fbff 0 23%,#74d8ff 24% 36%,#2389e9 37% 70%,#102f67 71%);filter:drop-shadow(0 4px 3px #0008)}
+.logo-island:before{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,65% 46%,31% 36%,0 35%);background:linear-gradient(130deg,#fff,#a8eaff 54%,#5aaeff)}
+.logo-island:after{content:"";position:absolute;inset:30% 12% 0 42%;clip-path:polygon(0 0,100% 0,73% 100%,28% 74%);background:linear-gradient(160deg,#173f80,#081b3d)}
+.logo-crystal{z-index:4;left:34%;top:14%;width:33%;height:59%;clip-path:polygon(50% 0,100% 36%,73% 88%,50% 100%,13% 44%);background:linear-gradient(112deg,#0d7cf0 0 28%,#4bc9ff 29% 54%,#f7fdff 55% 75%,#1689ec 76%)}
+.logo-crystal:before{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,50% 100%,13% 44%);background:linear-gradient(150deg,#0a73e4,#21b7ff 60%,#0c4eb0)}
+.logo-crystal:after{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 36%,73% 88%);background:linear-gradient(145deg,#fff 2%,#b7efff 45%,#39a9f2 46%)}
+.logo-crystal b{position:absolute;z-index:2;inset:35% 0 0 50%;clip-path:polygon(0 0,100% 0,48% 100%);background:linear-gradient(165deg,#147bdd,#082f7a)}
+.logo-crystal em{position:absolute;z-index:3;left:49%;top:0;width:2px;height:100%;background:#dff9ff9c;transform:rotate(2deg)}
+.logo-cube{z-index:5;width:12%;height:12%;clip-path:polygon(50% 0,100% 27%,100% 74%,50% 100%,0 74%,0 27%);background:linear-gradient(145deg,#effbff 0 32%,#3bc2ff 33% 62%,#1269cd 63%)}
+.logo-cube--one{left:13%;top:36%;animation:az-cube-drift 4.8s ease-in-out infinite}
+.logo-cube--two{right:13%;top:46%;width:10%;height:10%;animation:az-cube-drift 5.4s ease-in-out infinite reverse}
+@keyframes az-logo-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2px) rotate(1deg)}}
+@keyframes az-orbit-spin{to{transform:rotate(333deg) scaleY(.57)}}
+@keyframes az-orbit-reverse{to{transform:rotate(-324deg) scaleX(1.2) scaleY(.55)}}
+@keyframes az-cube-drift{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.hero-logo{width:var(--logo-size);height:var(--logo-size);object-fit:initial;animation:az-logo-hover 5.5s ease-in-out infinite}
+.orbit-core{width:150px;height:150px;border-radius:42px}
+.orbit-core small{margin-top:-2px;z-index:6}
+.brand-mark:after{display:none}
+@media(max-width:620px){.az-logo--hero{--logo-size:88px}.orbit-core{width:132px;height:132px}}
+@media(prefers-reduced-motion:reduce){.az-logo,.logo-orbit,.logo-cube,.hero-logo{animation:none!important}}
