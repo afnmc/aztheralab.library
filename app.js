@@ -10,7 +10,7 @@ const modules=[
 {id:"hologram",category:"addon",name:"Hologram",version:"v1.1.9",status:"soon",symbol:"H",en:"Create and manage server holograms with dynamic placeholders.",idDesc:"Membuat dan mengelola hologram server dengan placeholder dinamis.",commands:[]},
 {id:"iconcal",category:"addon",name:"Icon Calibration",version:"v1.3.3",status:"soon",symbol:"I",en:"Inspect, calibrate and override item icons.",idDesc:"Memeriksa, mengalibrasi, dan mengubah ikon item.",commands:[]}
 ];
-let state={lang:"en",category:"pl",module:"plugin-placeholder",role:"all",query:""};
+let state={lang:"en",category:"addon",module:"essential",role:"all",query:""};
 const el=id=>document.getElementById(id),t=k=>translations[state.lang][k]||k,selected=()=>modules.find(m=>m.id===state.module)||modules[0];
 function setLanguage(lang){state.lang=lang;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(n=>{const k=n.dataset.i18n;if(translations[lang][k]!==undefined)n.innerHTML=translations[lang][k]});document.querySelectorAll("[data-i18n-placeholder]").forEach(n=>n.placeholder=t(n.dataset.i18nPlaceholder));document.querySelectorAll(".lang-btn").forEach(b=>{const active=b.dataset.lang===lang;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});renderAll()}
 function setCategory(category){state.category=category;const list=modules.filter(m=>m.category===category);if(!list.some(m=>m.id===state.module))state.module=list[0].id;renderAll()}
