@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+<defs>
+ <linearGradient id="ice" x1="35" y1="25" x2="120" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#f4fcff"/><stop offset=".28" stop-color="#8bdfff"/><stop offset=".62" stop-color="#168ce8"/><stop offset="1" stop-color="#0750b7"/></linearGradient>
+ <linearGradient id="ring" x1="12" y1="80" x2="148" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#27aaff"/><stop offset=".48" stop-color="#e9fbff"/><stop offset="1" stop-color="#28d4ed"/></linearGradient>
+ <linearGradient id="rock" x1="45" y1="100" x2="110" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#f5fdff"/><stop offset=".22" stop-color="#7bcaf5"/><stop offset=".23" stop-color="#1b579b"/><stop offset="1" stop-color="#091a3c"/></linearGradient>
+</defs>
+<path d="M80 5 91 21 111 25 124 40 144 47 132 62" stroke="url(#ring)" stroke-width="6" stroke-linecap="round"/>
+<path d="M27 47 16 67 21 91" stroke="url(#ring)" stroke-width="6" stroke-linecap="round"/>
+<path d="M139 104 130 126" stroke="url(#ring)" stroke-width="6" stroke-linecap="round"/>
+<path d="M23 105c22 24 89 30 118-2" stroke="url(#ring)" stroke-width="7" stroke-linecap="round"/>
+<path d="m80 15 27 43-27 57-27-57 27-43Z" fill="url(#ice)"/>
+<path d="m80 15 0 100-27-57 27-43Z" fill="#dff8ff" fill-opacity=".45"/>
+<path d="m80 15 27 43-27 10V15Z" fill="#fff" fill-opacity=".88"/>
+<path d="m53 58 27 10-27 47-7-47 7-10Z" fill="#0874d7" fill-opacity=".85"/>
+<path d="m107 58-27 10v47l27-57Z" fill="#42c9f5" fill-opacity=".72"/>
+<path d="m41 105 39-10 39 10-39 18-39-18Z" fill="#f2fbff"/>
+<path d="m41 105 39 18v25l-29-12-10-31Z" fill="#1a4f8b"/>
+<path d="m80 123 39-18-10 31-29 12v-25Z" fill="#0c2c59"/>
+<path d="m41 105 39-10 39 10-39 18-39-18Z" stroke="#c9f1ff" stroke-width="2"/>
+<path d="m25 76 16-8 14 8-14 9-16-9Z" fill="#eafaff"/>
+<path d="m25 76 16 9v15l-16-8V76Z" fill="#174d8e"/>
+<path d="m41 85 14-9v16l-14 8V85Z" fill="#0b2b5b"/>
+<path d="m111 83 13-7 13 7-13 8-13-8Z" fill="#eafaff"/>
+<path d="m111 83 13 8v13l-13-7V83Z" fill="#174d8e"/>
+<path d="m124 91 13-8v14l-13 7V91Z" fill="#0b2b5b"/>
+<circle cx="43" cy="42" r="5" fill="#27baff"/><circle cx="124" cy="54" r="5" fill="#38c9f2"/><circle cx="36" cy="130" r="4" fill="#27aaff"/>
+</svg>
