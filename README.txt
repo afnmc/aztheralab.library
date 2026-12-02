@@ -33,3 +33,5 @@ Files
 - app.js       Add-on data, language switch, filters, sorting, search and copy actions
 
 The website defaults to Addons and includes an English / Bahasa Indonesia interface.
+
+Visual update: the website uses a text-only AztheraLab wordmark, without the inaccurate CSS logo drawing. Interface controls and content cards use smooth liquid-glass transitions, hover feedback, and gentle entrance motion.
