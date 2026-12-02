@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0c1019">
-  <meta name="description" content="AztheraLab reference for Minecraft Bedrock add-ons and Minecraft server plugins.">
-  <title>AztheraLab — Command Center</title>
+  <meta name="description" content="Browse Minecraft Bedrock add-ons, searchable command references, and Java Edition server plugin documentation in the AztheraLab library.">
+  <title>AztheraLab — Minecraft Add-on &amp; Plugin Library</title>
   <link rel="stylesheet" href="styles.css?v=20261203-java-liquid-v2">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <header class="topbar glass-panel">
       <a class="brand" href="#top" aria-label="AztheraLab home">
         
-        <span class="brand-copy"><strong>AZTHERA<span>LAB</span></strong><small>COMMAND CENTER</small></span>
+        <span class="brand-copy"><strong>AZTHERA<span>LAB</span></strong><small>MINECRAFT RESOURCE LIBRARY</small></span>
       </a>
       <div class="topbar-right">
         <span class="topbar-note"><span class="live-dot"></span><span data-i18n="reference">MINECRAFT ADD-ON & PLUGIN LIBRARY</span></span>
@@ -29,19 +29,22 @@
           <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">ONE COMMAND CENTER · TWO EDITIONS</span></div>
           <h1 data-i18n="heroTitle">One library.<br><em>Two Minecraft editions.</em></h1>
           <p data-i18n="heroDesc">Explore Java Edition server plugins and Bedrock Edition add-ons in one organized reference.</p>
-          <div class="hero-meta">
-            <span class="meta-pill"><b class="meta-number">02</b><span data-i18n="released">Released</span></span>
+          <div class="hero-meta" aria-label="Library summary">
+            <span class="meta-pill"><b class="meta-number" id="addonCount">08</b><span data-i18n="addonsListed">Add-ons listed</span></span>
             <span class="meta-divider"></span>
-            <span class="meta-pill"><b class="meta-number muted-number">06</b><span data-i18n="comingSoon">Coming soon</span></span>
+            <span class="meta-pill"><b class="meta-number" id="releasedCount">02</b><span data-i18n="released">Released</span></span>
             <span class="meta-divider"></span>
-            <span class="meta-caption" data-i18n="bedrockRef">JAVA + BEDROCK · COMMAND LIBRARY</span>
+            <span class="meta-pill"><b class="meta-number muted-number" id="previewCount">06</b><span data-i18n="comingSoon">In development</span></span>
+            <span class="meta-divider"></span>
+            <span class="meta-pill"><b class="meta-number" id="commandCount">176</b><span data-i18n="commandReferences">Command references</span></span>
           </div>
+          <p class="meta-caption" data-i18n="statsNote">COMMAND TOTAL INCLUDES PREVIEW MODULES</p>
         </div>
       </section>
       <section class="workspace glass-panel">
         <div class="workspace-head">
           <div><div class="section-kicker" data-i18n="library">THE LIBRARY</div><h2 data-i18n="browseTitle">Choose your Minecraft edition</h2><p data-i18n="browseDesc">Java server plugins and Bedrock add-ons are organized in separate collections.</p></div>
-          <div class="build-stamp"><span class="stamp-dot"></span><span data-i18n="snapshot">PACKAGE SNAPSHOT</span><b>03 DEC 2026</b></div>
+          <div class="build-stamp"><span class="stamp-dot"></span><span data-i18n="snapshot">LIBRARY OVERVIEW</span><b>BEDROCK + JAVA</b></div>
         </div>
         <div class="category-tabs" role="tablist" aria-label="Minecraft edition">
           <button class="category-tab" data-category="pl" role="tab" aria-selected="false"><span class="tab-index">01</span><span class="tab-main" data-i18n="pluginCategory">JAVA EDITION</span><span class="tab-sub" data-i18n="plSub">JAVA SERVER PLUGINS</span><span class="tab-arrow">↗</span></button>
@@ -69,7 +72,7 @@
         <div class="empty-state" id="emptyState" hidden><strong data-i18n="noMatch">No commands found</strong><p data-i18n="noMatchDesc">Try another keyword or switch the audience filter.</p></div>
         <div class="reference-footnote" id="referenceFootnote"></div>
       </section>
-      <section class="bottom-strip"><div class="bottom-brand">AZTHERALAB</div><p data-i18n="footerLine">Built for clarity. Designed for the world you create.</p><span class="footer-version">COMMAND INDEX · 2026</span></section>
+      <section class="bottom-strip"><div class="bottom-brand">AZTHERALAB</div><p data-i18n="footerLine">Built for clarity. Designed for the world you create.</p><span class="footer-version">BEDROCK ADD-ONS · JAVA PLUGINS</span></section>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"><span data-i18n="copied">Command copied</span></div>
